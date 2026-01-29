@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - Sistema de Consultas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #495057;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        main {
+            padding: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 2px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Sistema de Consultas Médicas</h1>
+            <p>Gerenciamento Completo de Agendamentos</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="/">🏠 Início</a></li>
+                <li><a href="/pacientes">👥 Pacientes</a></li>
+                <li><a href="/medicos">👨‍⚕️ Médicos</a></li>
+                <li><a href="/consultas">📅 Consultas</a></li>
+                <li><a href="/historico">📋 Histórico</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1>👥 Pacientes Cadastrados</h1>
+                <a href="/pacientes/novo" class="btn btn-success">+ Novo Paciente</a>
+            </div>
+
+            <% if (pacientes.length === 0) { %>
+                <div class="alert alert-warning">
+                    Nenhum paciente cadastrado ainda.
+                </div>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Idade</th>
+                            <th>Telefone</th>
+                            <th>Email</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% pacientes.forEach(paciente => { %>
+                            <tr>
+                                <td><%= paciente.id %></td>
+                                <td><%= paciente.nome %></td>
+                                <td><%= paciente.cpf %></td>
+                                <td><%= paciente.idade %> anos</td>
+                                <td><%= paciente.telefone || '-' %></td>
+                                <td><%= paciente.email || '-' %></td>
+                                <td>
+                                    <a href="/relatorios/paciente/<%= paciente.id %>" class="btn" style="font-size: 0.9em; padding: 8px 16px;">📊</a>
+                                    <a href="/pacientes/editar/<%= paciente.id %>" class="btn btn-warning" style="font-size: 0.9em; padding: 8px 16px;">✏️</a>
+                                    <form action="/pacientes/deletar/<%= paciente.id %>" method="POST" style="display: inline;" onsubmit="return confirm('Tem certeza que deseja deletar este paciente?')">
+                                        <button type="submit" class="btn btn-danger" style="font-size: 0.9em; padding: 8px 16px;">🗑️</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } %>
+
+            <div style="margin-top: 20px;">
+                <a href="/" class="btn">← Voltar ao Início</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Sistema de Gerenciamento de Consultas Médicas - Banco de Dados II - 2025.2</p>
+            <p>IFPI Campus Picos</p>
+        </footer>
+    </div>
+</body>
+</html>

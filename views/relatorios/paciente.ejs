@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório - <%= paciente.nome %></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #495057;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        main {
+            padding: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .badge-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 2px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Sistema de Consultas Médicas</h1>
+            <p>Gerenciamento Completo de Agendamentos</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="/">🏠 Início</a></li>
+                <li><a href="/pacientes">👥 Pacientes</a></li>
+                <li><a href="/medicos">👨‍⚕️ Médicos</a></li>
+                <li><a href="/consultas">📅 Consultas</a></li>
+                <li><a href="/historico">📋 Histórico</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <h1>📊 Relatório do Paciente</h1>
+
+            <div class="card">
+                <h2><%= paciente.nome %></h2>
+                <p><strong>CPF:</strong> <%= paciente.cpf %></p>
+                <p><strong>Data de Nascimento:</strong> <%= new Date(paciente.data_nascimento).toLocaleDateString('pt-BR') %></p>
+                <p><strong>Telefone:</strong> <%= paciente.telefone || '-' %></p>
+                <p><strong>Email:</strong> <%= paciente.email || '-' %></p>
+            </div>
+
+            <div class="grid">
+                <div class="card" style="text-align: center; background: #e8f5e9;">
+                    <h3 style="color: #2e7d32; margin-bottom: 10px;"><%= total %></h3>
+                    <p style="color: #6c757d;">Total de Consultas</p>
+                </div>
+                <div class="card" style="text-align: center; background: #fff3cd;">
+                    <h3 style="color: #856404; margin-bottom: 10px;"><%= agendadas %></h3>
+                    <p style="color: #6c757d;">Agendadas</p>
+                </div>
+                <div class="card" style="text-align: center; background: #d1ecf1;">
+                    <h3 style="color: #0c5460; margin-bottom: 10px;"><%= realizadas %></h3>
+                    <p style="color: #6c757d;">Realizadas</p>
+                </div>
+                <div class="card" style="text-align: center; background: #f8d7da;">
+                    <h3 style="color: #721c24; margin-bottom: 10px;"><%= canceladas %></h3>
+                    <p style="color: #6c757d;">Canceladas</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 30px;">Histórico de Consultas</h2>
+            
+            <% if (consultas.length === 0) { %>
+                <div class="alert alert-warning">
+                    Nenhuma consulta registrada para este paciente.
+                </div>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Médico</th>
+                            <th>Especialidade</th>
+                            <th>Status</th>
+                            <th>Observações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% consultas.forEach(c => { %>
+                            <tr>
+                                <td><%= new Date(c.data_hora).toLocaleString('pt-BR') %></td>
+                                <td><%= c.medico_nome %></td>
+                                <td><%= c.especialidade %></td>
+                                <td>
+                                    <% if (c.status === 'agendada') { %>
+                                        <span class="badge badge-success">Agendada</span>
+                                    <% } else if (c.status === 'realizada') { %>
+                                        <span class="badge badge-info">Realizada</span>
+                                    <% } else { %>
+                                        <span class="badge badge-danger">Cancelada</span>
+                                    <% } %>
+                                </td>
+                                <td><%= c.observacoes || '-' %></td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            <% } %>
+
+            <div style="margin-top: 20px;">
+                <a href="/pacientes" class="btn">← Voltar para Pacientes</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Sistema de Gerenciamento de Consultas Médicas - Banco de Dados II - 2025.2</p>
+            <p>IFPI Campus Picos</p>
+        </footer>
+    </div>
+</body>
+</html>

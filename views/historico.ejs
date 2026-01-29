@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico - Sistema de Consultas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #495057;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        main {
+            padding: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.9em;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 2px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Sistema de Consultas Médicas</h1>
+            <p>Gerenciamento Completo de Agendamentos</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="/">🏠 Início</a></li>
+                <li><a href="/pacientes">👥 Pacientes</a></li>
+                <li><a href="/medicos">👨‍⚕️ Médicos</a></li>
+                <li><a href="/consultas">📅 Consultas</a></li>
+                <li><a href="/historico">📋 Histórico</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <h1>📋 Histórico de Alterações (Trigger)</h1>
+            <p style="color: #6c757d; margin-bottom: 20px;">
+                Registro automático de todas as operações INSERT, UPDATE e DELETE na tabela de consultas
+            </p>
+
+            <% if (historico.length === 0) { %>
+                <div class="alert alert-warning">
+                    Nenhum registro no histórico ainda.
+                </div>
+            <% } else { %>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Consulta</th>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Ação</th>
+                                <th>Status Anterior</th>
+                                <th>Status Novo</th>
+                                <th>Data/Hora</th>
+                                <th>Usuário</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% historico.forEach(h => { %>
+                                <tr>
+                                    <td><%= h.id %></td>
+                                    <td><%= h.consulta_id %></td>
+                                    <td><%= h.paciente_nome %></td>
+                                    <td><%= h.medico_nome %></td>
+                                    <td>
+                                        <% if (h.acao === 'INSERT') { %>
+                                            <span class="badge badge-success">INSERT</span>
+                                        <% } else if (h.acao === 'UPDATE') { %>
+                                            <span class="badge badge-warning">UPDATE</span>
+                                        <% } else { %>
+                                            <span class="badge badge-danger">DELETE</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= h.status_anterior || '-' %></td>
+                                    <td><%= h.status_novo || '-' %></td>
+                                    <td><%= new Date(h.data_modificacao).toLocaleString('pt-BR') %></td>
+                                    <td><%= h.usuario %></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+
+            <div style="margin-top: 20px;">
+                <a href="/" class="btn">← Voltar ao Início</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Sistema de Gerenciamento de Consultas Médicas - Banco de Dados II - 2025.2</p>
+            <p>IFPI Campus Picos</p>
+        </footer>
+    </div>
+</body>
+</html>
