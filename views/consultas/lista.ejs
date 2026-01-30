@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,53 +11,53 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             padding: 20px;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
             background: white;
             border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             overflow: hidden;
         }
-        
+
         header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 30px;
             text-align: center;
         }
-        
+
         header h1 {
             font-size: 2.5em;
             margin-bottom: 10px;
         }
-        
+
         header p {
             font-size: 1.1em;
             opacity: 0.9;
         }
-        
+
         nav {
             background: #f8f9fa;
             padding: 15px 30px;
             border-bottom: 2px solid #e9ecef;
         }
-        
+
         nav ul {
             list-style: none;
             display: flex;
             gap: 20px;
             flex-wrap: wrap;
         }
-        
+
         nav a {
             text-decoration: none;
             color: #495057;
@@ -65,17 +66,17 @@
             transition: all 0.3s;
             font-weight: 500;
         }
-        
+
         nav a:hover {
             background: #667eea;
             color: white;
             transform: translateY(-2px);
         }
-        
+
         main {
             padding: 30px;
         }
-        
+
         .btn {
             display: inline-block;
             padding: 12px 24px;
@@ -89,29 +90,29 @@
             transition: all 0.3s;
             margin: 5px;
         }
-        
+
         .btn:hover {
             background: #5568d3;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
         }
-        
+
         .btn-danger {
             background: #dc3545;
         }
-        
+
         .btn-danger:hover {
             background: #c82333;
         }
-        
+
         .btn-success {
             background: #28a745;
         }
-        
+
         .btn-success:hover {
             background: #218838;
         }
-        
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -120,36 +121,37 @@
             border-radius: 8px;
             overflow: hidden;
         }
-        
-        th, td {
+
+        th,
+        td {
             padding: 15px;
             text-align: left;
             border-bottom: 1px solid #e9ecef;
         }
-        
+
         th {
             background: #f8f9fa;
             font-weight: 600;
             color: #495057;
         }
-        
+
         tr:hover {
             background: #f8f9fa;
         }
-        
+
         .alert {
             padding: 15px;
             margin-bottom: 20px;
             border-radius: 8px;
             font-weight: 500;
         }
-        
+
         .alert-warning {
             background: #fff3cd;
             color: #856404;
             border: 1px solid #ffeeba;
         }
-        
+
         .badge {
             display: inline-block;
             padding: 5px 10px;
@@ -157,22 +159,22 @@
             font-size: 0.85em;
             font-weight: 600;
         }
-        
+
         .badge-success {
             background: #28a745;
             color: white;
         }
-        
+
         .badge-info {
             background: #17a2b8;
             color: white;
         }
-        
+
         .badge-danger {
             background: #dc3545;
             color: white;
         }
-        
+
         footer {
             background: #f8f9fa;
             padding: 20px;
@@ -182,3 +184,137 @@
         }
     </style>
 </head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Sistema de Consultas Médicas</h1>
+            <p>Gerenciamento Completo de Agendamentos</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="/">🏠 Início</a></li>
+                <li><a href="/pacientes">👥 Pacientes</a></li>
+                <li><a href="/medicos">👨‍⚕️ Médicos</a></li>
+                <li><a href="/consultas">📅 Consultas</a></li>
+                <li><a href="/historico">📋 Histórico</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1>📅 Consultas Agendadas</h1>
+                <a href="/consultas/novo" class="btn btn-success">+ Agendar Consulta</a>
+            </div>
+
+            <% if (consultas.length===0) { %>
+                <div class="alert alert-warning">
+                    Nenhuma consulta agendada ainda.
+                </div>
+                <% } else { %>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Especialidade</th>
+                                <th>Data/Hora</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% consultas.forEach(consulta=> { %>
+                                <tr>
+                                    <td>
+                                        <%= consulta.id %>
+                                    </td>
+                                    <td>
+                                        <%= consulta.paciente_nome %>
+                                    </td>
+                                    <td>
+                                        <%= consulta.medico_nome %>
+                                    </td>
+                                    <td>
+                                        <%= consulta.especialidade %>
+                                    </td>
+                                    <td>
+                                        <%= new Date(consulta.data_hora).toLocaleString('pt-BR') %>
+                                    </td>
+                                    <td>
+                                        <% if (consulta.status==='agendada' ) { %>
+                                            <span class="badge badge-success">Agendada</span>
+                                            <% } else if (consulta.status==='realizada' ) { %>
+                                                <span class="badge badge-info">Realizada</span>
+                                                <% } else { %>
+                                                    <span class="badge badge-danger">Cancelada</span>
+                                                    <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (consulta.status==='agendada' ) { %>
+                                            <button onclick="cancelarConsulta(<%= consulta.id %>)"
+                                                class="btn btn-danger" style="font-size: 0.9em; padding: 8px 16px;">❌
+                                                Cancelar</button>
+                                            <button onclick="marcarRealizada(<%= consulta.id %>)"
+                                                class="btn btn-success" style="font-size: 0.9em; padding: 8px 16px;">✅
+                                                Realizada</button>
+                                            <% } %>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                    <% } %>
+
+                        <div style="margin-top: 20px;">
+                            <a href="/" class="btn">← Voltar ao Início</a>
+                        </div>
+        </main>
+
+        <footer>
+            <p>Sistema de Gerenciamento de Consultas Médicas - Banco de Dados II - 2025.2</p>
+            <p>IFPI Campus Picos</p>
+        </footer>
+    </div>
+
+    <script>
+        function cancelarConsulta(id) {
+            const motivo = prompt('Informe o motivo do cancelamento:');
+            if (motivo) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/consultas/cancelar/' + id;
+
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'motivo';
+                input.value = motivo;
+
+                form.appendChild(input);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+
+        function marcarRealizada(id) {
+            if (confirm('Confirma que a consulta foi realizada?')) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/consultas/status/' + id;
+
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'status';
+                input.value = 'realizada';
+
+                form.appendChild(input);
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+    </script>
+</body>
+
+</html>
